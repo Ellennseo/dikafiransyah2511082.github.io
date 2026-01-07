@@ -1,0 +1,3400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wakai Japanese Food - Authentic Japanese Cuisine</title>
+    <meta name="description" content="Order authentic Japanese food online. Sushi, ramen, tempura, and more delivered to your door.">
+    <meta name="keywords" content="Japanese food, sushi, ramen, online ordering, Japanese cuisine">
+    <meta property="og:title" content="Wakai Japanese Food - Authentic Japanese Cuisine">
+    <meta property="og:description" content="Order authentic Japanese food online.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1579871494447-9811cf80d66c">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== CSS RESET & VARIABLES ===== */
+        :root {
+            --primary: #e74c3c;
+            --primary-dark: #c0392b;
+            --secondary: #2c3e50;
+            --secondary-light: #34495e;
+            --accent: #f1c40f;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --info: #3498db;
+            --gray: #95a5a6;
+            --light-gray: #f8f9fa;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --radius: 10px;
+            --transition: all 0.3s ease;
+        }
+        
+        .dark-mode {
+            --primary: #ff6b6b;
+            --primary-dark: #ee5a52;
+            --secondary: #1a252f;
+            --secondary-light: #2c3e50;
+            --accent: #f1c40f;
+            --light: #2c3e50;
+            --dark: #ecf0f1;
+            --light-gray: #1a252f;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--secondary);
+            background-color: var(--light-gray);
+            transition: var(--transition);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ===== LOGIN MODAL ===== */
+        .login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeIn 0.5s;
+        }
+        
+        .login-modal.hidden {
+            display: none;
+        }
+        
+        .login-container {
+            background-color: white;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.5s;
+            position: relative;
+        }
+        
+        .dark-mode .login-container {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        /* Close Button for Login Modal */
+        .close-login-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .close-login-btn:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .login-header h2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .login-tabs {
+            display: flex;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 5px;
+            margin-top: 20px;
+        }
+        
+        .login-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+        
+        .login-tab.active {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .login-form {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .dark-mode .form-group label {
+            color: white;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .dark-mode .form-group input {
+            background-color: var(--secondary-light);
+            color: white;
+            border-color: var(--secondary-light);
+        }
+        
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+        
+        .password-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .demo-accounts {
+            padding: 20px 30px;
+            background-color: var(--light-gray);
+            border-top: 1px solid #eee;
+        }
+        
+        .dark-mode .demo-accounts {
+            background-color: var(--secondary-light);
+        }
+        
+        .demo-accounts h4 {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .account-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .account-item {
+            background-color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border-left: 3px solid var(--primary);
+            font-size: 0.9rem;
+        }
+        
+        .dark-mode .account-item {
+            background-color: var(--secondary);
+        }
+        
+        .account-item span {
+            font-weight: 600;
+        }
+        
+        /* ===== USER INFO IN HEADER ===== */
+        .user-info-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 15px;
+            background: var(--light-gray);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .dark-mode .user-info-header {
+            background: var(--secondary-light);
+        }
+        
+        .user-info-header:hover {
+            background: var(--light);
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            min-width: 200px;
+            display: none;
+            z-index: 1001;
+        }
+        
+        .dark-mode .user-dropdown {
+            background: var(--secondary);
+        }
+        
+        .user-dropdown.show {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        .user-dropdown-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            border-bottom: 1px solid #eee;
+        }
+        
+        .dark-mode .user-dropdown-item {
+            border-bottom-color: var(--secondary-light);
+        }
+        
+        .user-dropdown-item:last-child {
+            border-bottom: none;
+        }
+        
+        .user-dropdown-item:hover {
+            background: var(--light-gray);
+        }
+        
+        .dark-mode .user-dropdown-item:hover {
+            background: var(--secondary-light);
+        }
+        
+        /* ===== WELCOME MESSAGE ===== */
+        .welcome-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            text-align: center;
+            z-index: 9998;
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.5s;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .dark-mode .welcome-message {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .welcome-message.hidden {
+            display: none;
+        }
+        
+        /* ===== ACCESSIBILITY ===== */
+        .skip-to-content {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--primary);
+            color: white;
+            padding: 8px;
+            z-index: 9999;
+            text-decoration: none;
+        }
+        
+        .skip-to-content:focus {
+            top: 0;
+        }
+        
+        /* ===== LOADING ANIMATIONS ===== */
+        .loading {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(231, 76, 60, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: var(--radius);
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* ===== NOTIFICATIONS ===== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: var(--radius);
+            background: var(--success);
+            color: white;
+            box-shadow: var(--shadow-lg);
+            z-index: 9999;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            max-width: 350px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.error {
+            background: var(--danger);
+        }
+        
+        .notification.warning {
+            background: var(--warning);
+        }
+        
+        .notification.info {
+            background: var(--info);
+        }
+        
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        
+        .dark-mode header {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .dark-mode .logo span {
+            color: white;
+        }
+        
+        .logo i {
+            color: var(--primary);
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .dark-mode nav a {
+            color: white;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .theme-toggle, .font-size-toggle {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+        
+        .dark-mode .theme-toggle,
+        .dark-mode .font-size-toggle {
+            color: white;
+        }
+        
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.3rem;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary);
+        }
+        
+        .dark-mode .mobile-menu-btn {
+            color: white;
+        }
+        
+        /* ===== BREADCRUMB ===== */
+        .breadcrumb {
+            padding: 15px 0;
+            background: white;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .dark-mode .breadcrumb {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .breadcrumb ol {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+        
+        .breadcrumb a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .dark-mode .breadcrumb a {
+            color: white;
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--primary);
+        }
+        
+        .breadcrumb li:not(:last-child)::after {
+            content: '>';
+            margin-left: 10px;
+            color: var(--gray);
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1579871494447-9811cf80d66c');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            margin-bottom: 50px;
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: slideUp 0.8s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            animation: slideUp 0.8s ease 0.2s both;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            animation: slideUp 0.8s ease 0.4s both;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--secondary-light);
+        }
+        
+        /* ===== MENU CATEGORIES ===== */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid var(--light);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .dark-mode .category-btn {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary-light);
+        }
+        
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* ===== ORDER TABS ===== */
+        .order-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px 0 30px;
+            flex-wrap: wrap;
+        }
+        
+        .order-tab-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid var(--light);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .dark-mode .order-tab-btn {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary-light);
+        }
+        
+        .order-tab-btn.active,
+        .order-tab-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* ===== MENU FILTERS ===== */
+        .menu-filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .filter-group select,
+        .filter-group input {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            background: white;
+        }
+        
+        .dark-mode .filter-group select,
+        .dark-mode .filter-group input {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary-light);
+        }
+        
+        /* ===== MENU GRID ===== */
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .menu-item {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 0.5s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+        
+        .dark-mode .menu-item {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+        
+        /* Animasi menu item berdasarkan kategori */
+        .menu-item.sushi:hover {
+            border-color: #ff4757;
+            box-shadow: 0 10px 30px rgba(255, 71, 87, 0.3);
+        }
+        
+        .menu-item.ramen:hover {
+            border-color: #ffa502;
+            box-shadow: 0 10px 30px rgba(255, 165, 2, 0.3);
+        }
+        
+        .menu-item.appetizers:hover {
+            border-color: #2ed573;
+            box-shadow: 0 10px 30px rgba(46, 213, 115, 0.3);
+        }
+        
+        .menu-item.main:hover {
+            border-color: #1e90ff;
+            box-shadow: 0 10px 30px rgba(30, 144, 255, 0.3);
+        }
+        
+        .menu-item.desserts:hover {
+            border-color: #a55eea;
+            box-shadow: 0 10px 30px rgba(165, 94, 234, 0.3);
+        }
+        
+        .menu-item.drinks:hover {
+            border-color: #3498db;
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.3);
+        }
+        
+        .menu-img-container {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .menu-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .menu-item:hover .menu-img {
+            transform: scale(1.1);
+        }
+        
+        .menu-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(231, 76, 60, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(231, 76, 60, 0);
+            }
+        }
+        
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--danger);
+        }
+        
+        .dark-mode .wishlist-btn {
+            background: rgba(44, 62, 80, 0.9);
+        }
+        
+        .wishlist-btn.active {
+            color: var(--danger);
+        }
+        
+        .menu-content {
+            padding: 20px;
+        }
+        
+        .menu-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .menu-content h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .menu-item:hover .menu-content h3::after {
+            width: 100%;
+        }
+        
+        .dark-mode .menu-content h3 {
+            color: white;
+        }
+        
+        .menu-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .dark-mode .menu-description {
+            color: #bdc3c7;
+        }
+        
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .price::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            transition: left 0.3s ease;
+        }
+        
+        .menu-item:hover .price::after {
+            left: 0;
+        }
+        
+        .add-to-cart {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .add-to-cart::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .add-to-cart:hover::before {
+            left: 100%;
+        }
+        
+        .add-to-cart:hover {
+            background: var(--secondary-light);
+            transform: scale(1.05);
+        }
+        
+        /* ===== ORDER SUMMARY ===== */
+        .order-summary {
+            background: white;
+            border-radius: var(--radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+        
+        .dark-mode .order-summary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .dark-mode .summary-item {
+            border-bottom-color: var(--secondary-light);
+        }
+        
+        .summary-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-top: 10px;
+        }
+        
+        /* ===== ENHANCED ABOUT SECTION ===== */
+        .about-section {
+            position: relative;
+            padding: 80px 0;
+            margin: 50px 0;
+            overflow: hidden;
+        }
+        
+        .about-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)),
+                        url('https://images.unsplash.com/photo-1553621042-f6e147245754?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -1;
+        }
+        
+        .dark-mode .about-background {
+            opacity: 0.9;
+        }
+        
+        .about-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .about-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .about-title {
+            color: white;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .about-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .about-subtitle {
+            color: #f8f9fa;
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .about-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .dark-mode .about-card {
+            background: rgba(44, 62, 80, 0.95);
+            color: white;
+        }
+        
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .about-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+            transition: var(--transition);
+        }
+        
+        .about-card:hover .about-icon {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, var(--accent) 0%, #e67e22 100%);
+        }
+        
+        /* Master Chefs icon styling khusus */
+        .about-card:nth-child(2) .about-icon {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+        }
+        
+        .about-card:nth-child(2):hover .about-icon {
+            background: linear-gradient(135deg, #f1c40f 0%, #e67e22 100%);
+        }
+        
+        .about-card:nth-child(2) .about-icon i {
+            transform: scale(1.1);
+        }
+        
+        .about-card h3 {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .dark-mode .about-card h3 {
+            color: white;
+        }
+        
+        .about-card p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        .dark-mode .about-card p {
+            color: #bdc3c7;
+        }
+        
+        /* ===== OUR STORY SECTION WITH TOGGLE ===== */
+        .about-story {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--radius);
+            margin-top: 40px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+        
+        .dark-mode .about-story {
+            background: rgba(44, 62, 80, 0.95);
+            color: white;
+        }
+        
+        .story-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .story-header:hover {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #c0392b 100%);
+        }
+        
+        .story-header h3 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+        
+        .story-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .story-toggle.rotated {
+            transform: rotate(180deg);
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 30px;
+            height: 0;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .story-content.expanded {
+            padding: 30px;
+            height: auto;
+        }
+        
+        .story-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: var(--secondary);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+        
+        .story-content.expanded p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .story-content p:nth-child(1) { transition-delay: 0.1s; }
+        .story-content p:nth-child(2) { transition-delay: 0.2s; }
+        .story-content p:nth-child(3) { transition-delay: 0.3s; }
+        .story-content p:nth-child(4) { transition-delay: 0.4s; }
+        
+        .story-quote {
+            background: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 25px;
+            margin: 40px 0;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease 0.5s;
+        }
+        
+        .story-content.expanded .story-quote {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .dark-mode .story-quote {
+            background: rgba(231, 76, 60, 0.2);
+            color: white;
+        }
+        
+        .story-quote i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .about-cta {
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .about-cta .btn {
+            font-size: 1.1rem;
+            padding: 15px 40px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .about-cta .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.4);
+        }
+        
+        /* ===== LIVE CHAT ===== */
+        .live-chat-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            margin: 50px 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .dark-mode .live-chat-section {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: var(--light-gray);
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+        }
+        
+        .dark-mode .chat-messages {
+            background: var(--secondary-light);
+        }
+        
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: var(--radius);
+            max-width: 80%;
+        }
+        
+        .chat-message.user {
+            background: var(--primary);
+            color: white;
+            margin-left: auto;
+        }
+        
+        .chat-message.system {
+            background: var(--light);
+            color: var(--secondary);
+        }
+        
+        .dark-mode .chat-message.system {
+            background: var(--secondary-light);
+            color: white;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .dark-mode footer {
+            background: #1a252f;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+        }
+        
+        /* ===== JAPANESE ELEMENTS ===== */
+        .sakura-blossom {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,10 C60,10 70,20 70,30 C70,40 60,50 50,50 C40,50 30,40 30,30 C30,20 40,10 50,10 Z" fill="pink" opacity="0.7"/></svg>');
+            background-size: contain;
+            animation: float 20s infinite linear;
+            z-index: 0;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .japanese-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-sidebar {
+                margin-bottom: 20px;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-story {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .menu-filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .filter-group {
+                flex-wrap: wrap;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .login-container {
+                margin: 20px;
+            }
+            
+            .about-section {
+                padding: 40px 0;
+            }
+            
+            .about-title {
+                font-size: 2.5rem;
+            }
+            
+            .order-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .menu-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkout-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step {
+                flex-direction: row;
+                width: 100%;
+            }
+            
+            .login-form {
+                padding: 20px;
+            }
+            
+            .login-header {
+                padding: 20px;
+            }
+            
+            .about-story {
+                padding: 20px;
+            }
+            
+            .about-card {
+                padding: 30px 20px;
+            }
+        }
+        
+        /* ===== UTILITY CLASSES ===== */
+        .text-center { text-align: center; }
+        .text-primary { color: var(--primary); }
+        .text-success { color: var(--success); }
+        .text-warning { color: var(--warning); }
+        .text-danger { color: var(--danger); }
+        .mt-1 { margin-top: 10px; }
+        .mt-2 { margin-top: 20px; }
+        .mt-3 { margin-top: 30px; }
+        .mb-1 { margin-bottom: 10px; }
+        .mb-2 { margin-bottom: 20px; }
+        .mb-3 { margin-bottom: 30px; }
+        .p-1 { padding: 10px; }
+        .p-2 { padding: 20px; }
+        .p-3 { padding: 30px; }
+    </style>
+</head>
+<body>
+    <!-- Skip to Content Link for Accessibility -->
+    <a href="#main-content" class="skip-to-content">Skip to Content</a>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="login-modal hidden">
+        <div class="login-container">
+            <div class="login-header">
+                <button class="close-login-btn" id="closeLoginBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2><i class="fas fa-user-circle"></i> Login to Wakai Japanese Food</h2>
+                <p>Login for a better shopping experience</p>
+                
+                <div class="login-tabs">
+                    <div class="login-tab active" id="loginTab">Login</div>
+                    <div class="login-tab" id="registerTab">Register</div>
+                </div>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username"><i class="fas fa-user"></i> Username or Email</label>
+                    <input type="text" id="username" placeholder="Enter username or email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                    <div class="password-toggle">
+                        <input type="checkbox" id="showPassword">
+                        <label for="showPassword">Show Password</label>
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" id="forgotPassword">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            
+            <!-- Register Form (Hidden by default) -->
+            <form id="registerForm" class="login-form" style="display: none;">
+                <div class="form-group">
+                    <label for="regName"><i class="fas fa-user"></i> Full Name</label>
+                    <input type="text" id="regName" placeholder="Enter full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="regEmail" placeholder="Enter email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regUsername"><i class="fas fa-at"></i> Username</label>
+                    <input type="text" id="regUsername" placeholder="Enter username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regPassword"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="regPassword" placeholder="Enter password (min. 6 characters)" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regConfirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" placeholder="Confirm password" required>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </form>
+            
+            <div class="demo-accounts">
+                <h4>Demo Accounts:</h4>
+                <div class="account-list">
+                    <div class="account-item">
+                        <span>Admin:</span> admin / admin123
+                    </div>
+                    <div class="account-item">
+                        <span>User:</span> user / user123
+                    </div>
+                    <div class="account-item">
+                        <span>Premium:</span> premium / premium123
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Welcome Message (Shows after login) -->
+    <div id="welcomeMessage" class="welcome-message hidden">
+        <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--success); margin-bottom: 20px;"></i>
+        <h2>Welcome to Wakai Japanese Food!</h2>
+        <p>You have successfully logged in.</p>
+        <p>Start exploring our authentic Japanese menu.</p>
+        <button class="btn mt-3" id="closeWelcomeBtn">Start Shopping</button>
+    </div>
+    
+    <!-- User Dropdown Menu -->
+    <div class="user-dropdown" id="userDropdown">
+        <div class="user-dropdown-item" id="viewProfileBtn">
+            <i class="fas fa-user"></i> View Profile
+        </div>
+        <div class="user-dropdown-item" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </div>
+    </div>
+    
+    <!-- Notification System -->
+    <div id="notificationContainer"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-fish"></i>
+                <h1>Wakai <span>Japanese Food</span></h1>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#order">Order</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-controls">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="user-controls">
+                    <!-- User Info will be inserted here by JavaScript -->
+                    <div id="userControlsPlaceholder"></div>
+                    
+                    <div class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <div class="cart-count" id="cartCount">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <div class="container">
+            <ol>
+                <li><a href="#home">Home</a></li>
+                <!-- Dynamic breadcrumb will be inserted by JavaScript -->
+            </ol>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <h2>Authentic Japanese Flavors in Every Bite</h2>
+                <p>Experience the best of Japanese cuisine with fresh ingredients and traditional recipes straight from Japan.</p>
+                <a href="#menu" class="btn">View Menu</a>
+            </div>
+        </section>
+        
+        <!-- Enhanced About Section -->
+        <section class="about-section" id="about">
+            <!-- Background with Japanese restaurant image -->
+            <div class="about-background">
+                <div class="japanese-pattern"></div>
+                <!-- Sakura blossoms animation -->
+                <div class="sakura-blossom" style="left: 10%; animation-delay: 0s;"></div>
+                <div class="sakura-blossom" style="left: 20%; animation-delay: 2s;"></div>
+                <div class="sakura-blossom" style="left: 30%; animation-delay: 4s;"></div>
+                <div class="sakura-blossom" style="left: 40%; animation-delay: 6s;"></div>
+                <div class="sakura-blossom" style="left: 50%; animation-delay: 8s;"></div>
+                <div class="sakura-blossom" style="left: 60%; animation-delay: 10s;"></div>
+                <div class="sakura-blossom" style="left: 70%; animation-delay: 12s;"></div>
+                <div class="sakura-blossom" style="left: 80%; animation-delay: 14s;"></div>
+                <div class="sakura-blossom" style="left: 90%; animation-delay: 16s;"></div>
+            </div>
+            
+            <div class="container about-content">
+                <div class="about-header">
+                    <h2 class="about-title">Wakai Japanese Food</h2>
+                    <p class="about-subtitle">Where Tradition Meets Innovation in Every Dish</p>
+                </div>
+                
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-fish"></i>
+                        </div>
+                        <h3>Fresh Ingredients</h3>
+                        <p>We use only the freshest ingredients imported directly from Japan. Our seafood is delivered daily to ensure maximum freshness and quality.</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-user-chef"></i>
+                        </div>
+                        <h3>Master Chefs</h3>
+                        <p>Our chefs are trained in traditional Japanese culinary arts with over 10 years of experience. Each dish is crafted with precision and care.</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Passion for Excellence</h3>
+                        <p>We believe food is more than nourishment—it's an experience. Every dish is prepared with passion and attention to detail.</p>
+                    </div>
+                </div>
+                
+                <!-- Our Story with Toggle Function -->
+                <div class="about-story" id="ourStory">
+                    <div class="story-header" id="storyToggle">
+                        <h3>Our Story</h3>
+                        <div class="story-toggle">
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="story-content" id="storyContent">
+                        <p>Established in 2010, Wakai Japanese Food began as a small family-run restaurant in the heart of Tokyo. Our founder, Master Chef Hiroshi Tanaka, dreamed of bringing authentic Japanese flavors to the world while maintaining traditional cooking techniques.</p>
+                        
+                        <div class="story-quote">
+                            <i class="fas fa-quote-left"></i>
+                            "At Wakai, we don't just cook food—we create memories. Each dish tells a story of Japanese culture, tradition, and innovation."
+                        </div>
+                        
+                        <p>From our humble beginnings, we've grown into a beloved destination for both locals and tourists seeking genuine Japanese cuisine. Our signature dishes—from delicate sushi rolls to hearty ramen bowls—have earned us recognition in culinary circles worldwide.</p>
+                        
+                        <p>Today, we continue to honor Chef Tanaka's vision while embracing modern culinary innovations. Whether you're dining in our cozy restaurant or enjoying our food at home, we promise an authentic Japanese dining experience that will transport you to the streets of Tokyo.</p>
+                    </div>
+                </div>
+                
+                <div class="about-cta">
+                    <button class="btn" onclick="WakaiApp.navigateTo('menu')">
+                        <i class="fas fa-utensils"></i> Explore Our Menu
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Menu Categories -->
+        <section class="container">
+            <div class="categories" id="menuCategories">
+                <button class="category-btn active" data-category="all">All</button>
+                <button class="category-btn" data-category="sushi">Sushi</button>
+                <button class="category-btn" data-category="ramen">Ramen</button>
+                <button class="category-btn" data-category="appetizers">Appetizers</button>
+                <button class="category-btn" data-category="main">Main Courses</button>
+                <button class="category-btn" data-category="desserts">Desserts</button>
+                <button class="category-btn" data-category="drinks">Drinks</button>
+            </div>
+        </section>
+        
+        <!-- Menu Filters -->
+        <section class="container">
+            <div class="menu-filters">
+                <div class="filter-group">
+                    <select id="sortMenu">
+                        <option value="default">Sort by</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                    
+                    <input type="text" id="searchMenu" placeholder="Search menu..." aria-label="Search menu">
+                </div>
+                
+                <div class="filter-group">
+                    <span>Price Range: </span>
+                    <input type="range" id="priceRange" min="0" max="100" value="100" style="width: 150px;">
+                    <span id="priceValue">$100+</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Menu Grid -->
+        <section class="container" id="menu">
+            <h2 class="text-center mb-3">Our Menu</h2>
+            <div class="menu-container" id="menuContainer">
+                <!-- Menu items will be loaded here -->
+                <div class="skeleton" style="height: 300px;"></div>
+                <div class="skeleton" style="height: 300px;"></div>
+                <div class="skeleton" style="height: 300px;"></div>
+                <div class="skeleton" style="height: 300px;"></div>
+            </div>
+        </section>
+        
+        <!-- Order Tabs -->
+        <section class="container" id="order">
+            <div class="order-tabs">
+                <button class="order-tab-btn active" id="viewOrderTab">
+                    <i class="fas fa-shopping-cart"></i> View Order
+                </button>
+                <button class="order-tab-btn" id="checkoutTab">
+                    <i class="fas fa-credit-card"></i> Checkout
+                </button>
+            </div>
+            
+            <!-- Order Content -->
+            <div id="orderContent">
+                <h2 class="text-center mb-3">Your Order</h2>
+                <div id="checkoutContent">
+                    <!-- Order content will be loaded here -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Live Chat Section -->
+        <section class="container live-chat-section" id="liveChatSection">
+            <h2 class="text-center mb-3">Visitor Comments</h2>
+            <p class="text-center mb-3">Share your thoughts about our website or food experience</p>
+            
+            <div class="chat-messages" id="chatMessages">
+                <!-- Chat messages will be loaded here -->
+            </div>
+            
+            <div class="chat-input">
+                <textarea id="chatInput" placeholder="Type your comment here..." rows="3" style="width: 100%; padding: 15px; border-radius: var(--radius); border: 1px solid #ddd;"></textarea>
+                <div class="mt-2" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <span>Rate your experience: </span>
+                        <div class="rating-stars" style="display: inline-flex; gap: 5px;">
+                            <i class="far fa-star star" data-rating="1"></i>
+                            <i class="far fa-star star" data-rating="2"></i>
+                            <i class="far fa-star star" data-rating="3"></i>
+                            <i class="far fa-star star" data-rating="4"></i>
+                            <i class="far fa-star star" data-rating="5"></i>
+                        </div>
+                        <input type="hidden" id="chatRating" value="0">
+                    </div>
+                    <button class="btn" id="sendChatBtn">
+                        <i class="fas fa-paper-plane"></i> Send Comment
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer id="contact">
+            <div class="container">
+                <div class="footer-container">
+                    <div class="footer-section">
+                        <h3>Wakai Japanese Food</h3>
+                        <p>Authentic Japanese cuisine made with passion and tradition.</p>
+                        <div class="social-share mt-2" style="display: flex; gap: 10px;">
+                            <button class="share-btn facebook"><i class="fab fa-facebook-f"></i></button>
+                            <button class="share-btn twitter"><i class="fab fa-twitter"></i></button>
+                            <button class="share-btn instagram"><i class="fab fa-instagram"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#menu">Menu</a></li>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#order">Order Online</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>Contact Info</h3>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt"></i> 123 Sakura Street, Tokyo</li>
+                            <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                            <li><i class="fas fa-envelope"></i> info@wakaijapanesefood.com</li>
+                            <li><i class="fas fa-clock"></i> Open Daily: 9 AM - 10 PM</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2025 Wakai Japanese Food. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // ============================================
+        // MAIN APPLICATION MODULE
+        // ============================================
+        
+        const WakaiApp = (function() {
+            // State Management
+            let state = {
+                currentUser: null,
+                users: [],
+                cart: [],
+                menuItems: [],
+                comments: [],
+                currentPage: 'home',
+                darkMode: false,
+                storyExpanded: false // Track Our Story toggle state
+            };
+            
+            // Initialize Application
+            function init() {
+                loadStateFromStorage();
+                setupEventListeners();
+                renderUserControls();
+                checkLoginStatus();
+                renderMenuItems();
+                updateCartCount();
+                setupAccessibility();
+                initializeNotifications();
+                renderOrderContent();
+                createSakuraBlossoms();
+                initializeStoryToggle();
+            }
+            
+            // ============================================
+            // DATA MANAGEMENT
+            // ============================================
+            
+            // Default Users Data
+            const defaultUsers = [
+                {
+                    id: 1,
+                    name: "Admin User",
+                    email: "admin@wakai.com",
+                    username: "admin",
+                    password: "admin123",
+                    role: "admin",
+                    createdAt: "2023-01-01"
+                },
+                {
+                    id: 2,
+                    name: "Regular User",
+                    email: "user@wakai.com",
+                    username: "user",
+                    password: "user123",
+                    role: "user",
+                    createdAt: "2023-01-01"
+                },
+                {
+                    id: 3,
+                    name: "Premium User",
+                    email: "premium@wakai.com",
+                    username: "premium",
+                    password: "premium123",
+                    role: "user",
+                    createdAt: "2023-01-01"
+                }
+            ];
+            
+            // Menu Data - stock akan berkurang ketika ditambahkan ke cart
+            const menuData = [
+                // SUSHI CATEGORY
+                {
+                    id: 1,
+                    name: "Salmon Sushi Roll",
+                    description: "Fresh salmon roll with avocado and cucumber, served with soy sauce and wasabi.",
+                    price: 12.99,
+                    category: "sushi",
+                    image: "https://www.kikkoman.eu/fileadmin/_processed_/0/8/csm_1025-recipe-page-Spicy-tuna-and-salmon-rolls_desktop_4e7b62915c.webp",
+                    rating: 4.8,
+                    popular: true,
+                    stock: 20,
+                    originalStock: 20
+                },
+                {
+                    id: 2,
+                    name: "Tuna Sashimi Platter",
+                    description: "Premium tuna slices served with pickled ginger and wasabi.",
+                    price: 18.99,
+                    category: "sushi",
+                    image: "https://static.vecteezy.com/system/resources/previews/068/151/525/large_2x/fresh-sashimi-platter-displaying-salmon-tuna-octopus-and-white-fish-on-ice-photo.jpg",
+                    rating: 4.9,
+                    popular: true,
+                    stock: 15,
+                    originalStock: 15
+                },
+                {
+                    id: 3,
+                    name: "California Roll",
+                    description: "Crab meat, avocado, and cucumber roll with sesame seeds.",
+                    price: 10.99,
+                    category: "sushi",
+                    image: "https://cdn.britannica.com/54/171754-050-8581F347/California-rolls-sushi.jpg",
+                    rating: 4.5,
+                    popular: true,
+                    stock: 25,
+                    originalStock: 25
+                },
+                
+                // RAMEN CATEGORY
+                {
+                    id: 4,
+                    name: "Tonkotsu Ramen",
+                    description: "Rich pork bone broth with chashu pork, soft-boiled egg, and nori.",
+                    price: 14.99,
+                    category: "ramen",
+                    image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624",
+                    rating: 4.7,
+                    popular: true,
+                    stock: 30,
+                    originalStock: 30
+                },
+                {
+                    id: 5,
+                    name: "Shoyu Ramen",
+                    description: "Soy sauce based broth with chicken, bamboo shoots, and green onions.",
+                    price: 13.99,
+                    category: "ramen",
+                    image: "https://www.justonecookbook.com/wp-content/uploads/2023/04/Spicy-Shoyu-Ramen-8055-I.jpg",
+                    rating: 4.6,
+                    popular: false,
+                    stock: 20,
+                    originalStock: 20
+                },
+                {
+                    id: 6,
+                    name: "Miso Ramen",
+                    description: "Miso paste broth with corn, bean sprouts, and butter.",
+                    price: 13.99,
+                    category: "ramen",
+                    image: "https://sudachirecipes.com/wp-content/uploads/2023/08/easy-miso-ramen-thumb.jpg",
+                    rating: 4.4,
+                    popular: false,
+                    stock: 18,
+                    originalStock: 18
+                },
+                
+                // APPETIZERS CATEGORY
+                {
+                    id: 7,
+                    name: "Shrimp Tempura",
+                    description: "Crispy fried shrimp with tempura dipping sauce.",
+                    price: 8.99,
+                    category: "appetizers",
+                    image: "https://www.allrecipes.com/thmb/xWetQsyyrT2R0V4hgS00m2961Hk=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/129467-crispy-shrimp-tempura-ddmfs-4x3-1279-0d2e8debf0e04481acb89f60366bd405.jpg",
+                    rating: 4.6,
+                    popular: true,
+                    stock: 35,
+                    originalStock: 35
+                },
+                {
+                    id: 8,
+                    name: "Edamame",
+                    description: "Steamed young soybeans with sea salt.",
+                    price: 5.99,
+                    category: "appetizers",
+                    image: "https://asset.kompas.com/crops/aO4bDvaAXGCaQ2VcKECNZG3DzkQ=/20x23:988x668/1200x800/data/photo/2022/03/15/623023d2c4a7d.jpg",
+                    rating: 4.2,
+                    popular: false,
+                    stock: 50,
+                    originalStock: 50
+                },
+                {
+                    id: 9,
+                    name: "Gyoza Dumplings",
+                    description: "Pan-fried pork dumplings with vinegar soy sauce.",
+                    price: 7.99,
+                    category: "appetizers",
+                    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7ZCE9uPWOv3g-gbpx_xCq3xTbdhZgD72c3g&s",
+                    rating: 4.7,
+                    popular: true,
+                    stock: 40,
+                    originalStock: 40
+                },
+                
+                // MAIN COURSES CATEGORY
+                {
+                    id: 10,
+                    name: "Chicken Teriyaki",
+                    description: "Grilled chicken with sweet teriyaki sauce, served with rice and vegetables.",
+                    price: 15.99,
+                    category: "main",
+                    image: "https://akcdn.detik.net.id/visual/2023/08/24/chicken-teriyaki_169.jpeg?w=1200",
+                    rating: 4.5,
+                    popular: true,
+                    stock: 25,
+                    originalStock: 25
+                },
+                {
+                    id: 11,
+                    name: "Beef Yakiniku",
+                    description: "Marinated beef slices grilled to perfection with special sauce.",
+                    price: 19.99,
+                    category: "main",
+                    image: "https://www.shutterstock.com/image-photo/yakinikudon-rice-bowl-topped-grilled-600nw-2401938869.jpg",
+                    rating: 4.8,
+                    popular: true,
+                    stock: 20,
+                    originalStock: 20
+                },
+                {
+                    id: 12,
+                    name: "Unagi Don",
+                    description: "Grilled eel over rice with special kabayaki sauce.",
+                    price: 22.99,
+                    category: "main",
+                    image: "https://media-cdn.tripadvisor.com/media/photo-s/15/b1/e6/84/unagi-don.jpg",
+                    rating: 4.9,
+                    popular: false,
+                    stock: 12,
+                    originalStock: 12
+                },
+                
+                // DESSERTS CATEGORY
+                {
+                    id: 13,
+                    name: "Matcha Ice Cream",
+                    description: "Premium green tea ice cream with red bean paste.",
+                    price: 6.99,
+                    category: "desserts",
+                    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFoMsbhg-OEq4vyns12QQi-nNuiFu9yZVICg&s",
+                    rating: 4.7,
+                    popular: true,
+                    stock: 40,
+                    originalStock: 40
+                },
+                {
+                    id: 14,
+                    name: "Mochi Ice Cream",
+                    description: "Chewy rice cake with ice cream filling (strawberry, mango, green tea).",
+                    price: 7.99,
+                    category: "desserts",
+                    image: "https://awsimages.detik.net.id/community/media/visual/2021/03/02/es-krim-mochi-2.jpeg?w=600&q=90",
+                    rating: 4.8,
+                    popular: true,
+                    stock: 35,
+                    originalStock: 35
+                },
+                {
+                    id: 15,
+                    name: "Dorayaki",
+                    description: "Japanese pancake with sweet red bean filling.",
+                    price: 5.99,
+                    category: "desserts",
+                    image: "https://bahasajepang.widyatama.ac.id/wp-content/uploads/2023/02/Dorayaki-2-768x530.jpeg",
+                    rating: 4.4,
+                    popular: false,
+                    stock: 30,
+                    originalStock: 30
+                },
+                
+                // DRINKS CATEGORY
+                {
+                    id: 16,
+                    name: "Matcha Latte",
+                    description: "Traditional green tea powder with steamed milk.",
+                    price: 4.99,
+                    category: "drinks",
+                    image: "https://healthyjungle.rs/wp-content/uploads/2023/05/matcha-green-tea-latte-2021-08-26-17-52-19-utc-scaled.jpg",
+                    rating: 4.6,
+                    popular: true,
+                    stock: 50,
+                    originalStock: 50
+                },
+                {
+                    id: 17,
+                    name: "Sakura Tea",
+                    description: "Cherry blossom flavored green tea.",
+                    price: 3.99,
+                    category: "drinks",
+                    image: "https://blog.sakura.co/wp-content/uploads/2024/02/cherry-blossom-tea-4.webp",
+                    rating: 4.3,
+                    popular: false,
+                    stock: 45,
+                    originalStock: 45
+                },
+                {
+                    id: 18,
+                    name: "Ramune Soda",
+                    description: "Japanese marble soda in various flavors.",
+                    price: 2.99,
+                    category: "drinks",
+                    image: "https://d1vqr0cheeo2qs.cloudfront.net/articles/title_images/000/041/211/medium/ramune-in-bucket-p81249007_M.jpeg?2024",
+                    rating: 4.5,
+                    popular: true,
+                    stock: 60,
+                    originalStock: 60
+                }
+            ];
+            
+            function loadStateFromStorage() {
+                try {
+                    // Load users
+                    const savedUsers = localStorage.getItem('wakaiUsers');
+                    state.users = savedUsers ? JSON.parse(savedUsers) : defaultUsers;
+                    
+                    // Load current user
+                    const savedUser = localStorage.getItem('wakaiCurrentUser');
+                    if (savedUser) {
+                        state.currentUser = JSON.parse(savedUser);
+                    }
+                    
+                    // Load cart
+                    const savedCart = localStorage.getItem('wakaiCart');
+                    state.cart = savedCart ? JSON.parse(savedCart) : [];
+                    
+                    // Load comments
+                    const savedComments = localStorage.getItem('wakaiComments');
+                    state.comments = savedComments ? JSON.parse(savedComments) : [];
+                    
+                    // Load settings
+                    state.darkMode = localStorage.getItem('darkMode') === 'true';
+                    
+                    // Load menu items with stock adjustments
+                    const savedMenuItems = localStorage.getItem('wakaiMenuItems');
+                    if (savedMenuItems) {
+                        state.menuItems = JSON.parse(savedMenuItems);
+                    } else {
+                        state.menuItems = menuData.map(item => ({...item}));
+                    }
+                    
+                } catch (error) {
+                    console.error('Error loading from storage:', error);
+                    // Initialize with default data
+                    state.users = defaultUsers;
+                    state.menuItems = menuData.map(item => ({...item}));
+                    state.cart = [];
+                    state.comments = [];
+                }
+            }
+            
+            function saveStateToStorage() {
+                try {
+                    localStorage.setItem('wakaiUsers', JSON.stringify(state.users));
+                    
+                    if (state.currentUser) {
+                        localStorage.setItem('wakaiCurrentUser', JSON.stringify(state.currentUser));
+                    } else {
+                        localStorage.removeItem('wakaiCurrentUser');
+                    }
+                    
+                    localStorage.setItem('wakaiCart', JSON.stringify(state.cart));
+                    localStorage.setItem('wakaiComments', JSON.stringify(state.comments));
+                    localStorage.setItem('wakaiMenuItems', JSON.stringify(state.menuItems));
+                    localStorage.setItem('darkMode', state.darkMode);
+                } catch (error) {
+                    console.error('Error saving to storage:', error);
+                }
+            }
+            
+            // ============================================
+            // VISUAL EFFECTS
+            // ============================================
+            
+            function createSakuraBlossoms() {
+                const aboutSection = document.querySelector('.about-section');
+                if (!aboutSection) return;
+                
+                // Create additional sakura blossoms
+                for (let i = 0; i < 15; i++) {
+                    const blossom = document.createElement('div');
+                    blossom.className = 'sakura-blossom';
+                    blossom.style.left = `${Math.random() * 100}%`;
+                    blossom.style.animationDelay = `${Math.random() * 20}s`;
+                    blossom.style.animationDuration = `${15 + Math.random() * 15}s`;
+                    blossom.style.width = `${20 + Math.random() * 20}px`;
+                    blossom.style.height = blossom.style.width;
+                    aboutSection.querySelector('.about-background').appendChild(blossom);
+                }
+            }
+            
+            // ============================================
+            // OUR STORY TOGGLE FUNCTIONALITY
+            // ============================================
+            
+            function initializeStoryToggle() {
+                const storyToggle = document.getElementById('storyToggle');
+                const storyContent = document.getElementById('storyContent');
+                
+                if (storyToggle && storyContent) {
+                    // Add click event to toggle story section
+                    storyToggle.addEventListener('click', function() {
+                        state.storyExpanded = !state.storyExpanded;
+                        
+                        // Toggle expanded class
+                        storyContent.classList.toggle('expanded', state.storyExpanded);
+                        
+                        // Rotate toggle icon
+                        const toggleIcon = storyToggle.querySelector('.story-toggle');
+                        if (toggleIcon) {
+                            toggleIcon.classList.toggle('rotated', state.storyExpanded);
+                        }
+                    });
+                }
+            }
+            
+            // ============================================
+            // LOGIN SYSTEM
+            // ============================================
+            
+            function login(username, password) {
+                // Find user by username or email
+                const user = state.users.find(u => 
+                    (u.username === username || u.email === username) && 
+                    u.password === password
+                );
+                
+                if (user) {
+                    // Create session object (without password)
+                    const userSession = {
+                        id: user.id,
+                        name: user.name,
+                        email: user.email,
+                        username: user.username,
+                        role: user.role,
+                        loginTime: new Date().toISOString()
+                    };
+                    
+                    state.currentUser = userSession;
+                    
+                    // Save to storage
+                    saveStateToStorage();
+                    
+                    // Update UI
+                    renderUserControls();
+                    
+                    // Hide login modal
+                    hideLoginModal();
+                    
+                    // Show welcome message
+                    showWelcomeMessage();
+                    
+                    showNotification(`Welcome back, ${user.name}!`, 'success');
+                    return true;
+                } else {
+                    showNotification('Invalid username or password', 'error');
+                    return false;
+                }
+            }
+            
+            function register(userData) {
+                // Validate input
+                if (!userData.name || !userData.email || !userData.username || !userData.password) {
+                    showNotification('Please fill all fields', 'warning');
+                    return false;
+                }
+                
+                if (userData.password.length < 6) {
+                    showNotification('Password must be at least 6 characters', 'warning');
+                    return false;
+                }
+                
+                if (userData.password !== userData.confirmPassword) {
+                    showNotification('Passwords do not match', 'error');
+                    return false;
+                }
+                
+                // Check if username already exists
+                if (state.users.some(u => u.username === userData.username)) {
+                    showNotification('Username already exists', 'error');
+                    return false;
+                }
+                
+                // Check if email already exists
+                if (state.users.some(u => u.email === userData.email)) {
+                    showNotification('Email already registered', 'error');
+                    return false;
+                }
+                
+                // Create new user
+                const newUser = {
+                    id: state.users.length > 0 ? Math.max(...state.users.map(u => u.id)) + 1 : 1,
+                    name: userData.name,
+                    email: userData.email,
+                    username: userData.username,
+                    password: userData.password,
+                    role: 'user',
+                    createdAt: new Date().toISOString().split('T')[0]
+                };
+                
+                // Add to users array
+                state.users.push(newUser);
+                
+                // Auto login after registration
+                const userSession = {
+                    id: newUser.id,
+                    name: newUser.name,
+                    email: newUser.email,
+                    username: newUser.username,
+                    role: newUser.role,
+                    loginTime: new Date().toISOString()
+                };
+                
+                state.currentUser = userSession;
+                
+                // Save to storage
+                    saveStateToStorage();
+                    
+                    // Update UI
+                    renderUserControls();
+                    
+                    // Hide login modal
+                    hideLoginModal();
+                    
+                    // Show welcome message
+                    showWelcomeMessage();
+                    
+                    showNotification('Registration successful! Welcome to Wakai Japanese Food!', 'success');
+                    return true;
+                }
+                
+                function logout() {
+                    // Confirm logout
+                    if (confirm('Are you sure you want to logout?')) {
+                        state.currentUser = null;
+                        
+                        // Clear session storage
+                        localStorage.removeItem('wakaiCurrentUser');
+                        
+                        // Update UI
+                        renderUserControls();
+                        
+                        showNotification('You have been logged out', 'info');
+                    }
+                }
+                
+                function checkLoginStatus() {
+                    // Auto-login if user was remembered
+                    const rememberMe = localStorage.getItem('rememberMe');
+                    if (rememberMe === 'true' && !state.currentUser) {
+                        // You could implement auto-login logic here
+                    }
+                }
+                
+                function renderUserControls() {
+                    const userControlsPlaceholder = document.getElementById('userControlsPlaceholder');
+                    if (!userControlsPlaceholder) return;
+                    
+                    if (state.currentUser) {
+                        userControlsPlaceholder.innerHTML = `
+                            <div class="user-info-header" id="userInfoHeader">
+                                <i class="fas fa-user-circle"></i>
+                                <span>${state.currentUser.name}</span>
+                                <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i>
+                            </div>
+                        `;
+                        
+                        // Add event listener for user dropdown
+                        const userInfoHeader = document.getElementById('userInfoHeader');
+                        if (userInfoHeader) {
+                            userInfoHeader.addEventListener('click', toggleUserDropdown);
+                        }
+                    } else {
+                        userControlsPlaceholder.innerHTML = `
+                            <button class="btn btn-secondary" id="loginButton" style="padding: 8px 20px;">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        `;
+                        
+                        // Add event listener for login button
+                        const loginButton = document.getElementById('loginButton');
+                        if (loginButton) {
+                            loginButton.addEventListener('click', showLoginModal);
+                        }
+                    }
+                }
+                
+                // ============================================
+                // UI MANAGEMENT
+                // ============================================
+                
+                function showLoginModal() {
+                    const loginModal = document.getElementById('loginModal');
+                    if (loginModal) {
+                        loginModal.classList.remove('hidden');
+                        document.body.style.overflow = 'hidden'; // Prevent scrolling
+                    }
+                }
+                
+                function hideLoginModal() {
+                    const loginModal = document.getElementById('loginModal');
+                    if (loginModal) {
+                        loginModal.classList.add('hidden');
+                        document.body.style.overflow = ''; // Restore scrolling
+                    }
+                }
+                
+                function showWelcomeMessage() {
+                    const welcomeMessage = document.getElementById('welcomeMessage');
+                    if (welcomeMessage) {
+                        welcomeMessage.classList.remove('hidden');
+                    }
+                }
+                
+                function hideWelcomeMessage() {
+                    const welcomeMessage = document.getElementById('welcomeMessage');
+                    if (welcomeMessage) {
+                        welcomeMessage.classList.add('hidden');
+                    }
+                }
+                
+                function toggleUserDropdown() {
+                    const dropdown = document.getElementById('userDropdown');
+                    if (dropdown) {
+                        dropdown.classList.toggle('show');
+                    }
+                }
+                
+                // ============================================
+                // MENU MANAGEMENT
+                // ============================================
+                
+                function renderMenuItems(category = 'all') {
+                    const container = document.getElementById('menuContainer');
+                    if (!container) return;
+                    
+                    // Show loading skeleton
+                    container.innerHTML = `
+                        <div class="skeleton" style="height: 300px;"></div>
+                        <div class="skeleton" style="height: 300px;"></div>
+                        <div class="skeleton" style="height: 300px;"></div>
+                        <div class="skeleton" style="height: 300px;"></div>
+                    `;
+                    
+                    // Filter by category
+                    let filteredItems = state.menuItems;
+                    if (category !== 'all') {
+                        filteredItems = state.menuItems.filter(item => item.category === category);
+                    }
+                    
+                    // Apply search filter
+                    const searchTerm = document.getElementById('searchMenu')?.value.toLowerCase() || '';
+                    if (searchTerm) {
+                        filteredItems = filteredItems.filter(item => 
+                            item.name.toLowerCase().includes(searchTerm) ||
+                            item.description.toLowerCase().includes(searchTerm)
+                        );
+                    }
+                    
+                    // Apply price filter
+                    const priceRange = document.getElementById('priceRange')?.value || 100;
+                    filteredItems = filteredItems.filter(item => item.price <= priceRange);
+                    
+                    // Apply sorting
+                    const sortBy = document.getElementById('sortMenu')?.value || 'default';
+                    switch (sortBy) {
+                        case 'price-asc':
+                            filteredItems.sort((a, b) => a.price - b.price);
+                            break;
+                        case 'price-desc':
+                            filteredItems.sort((a, b) => b.price - a.price);
+                            break;
+                        case 'popular':
+                            filteredItems.sort((a, b) => (b.popular ? 1 : 0) - (a.popular ? 1 : 0));
+                            break;
+                        case 'rating':
+                            filteredItems.sort((a, b) => b.rating - a.rating);
+                            break;
+                    }
+                    
+                    // Render after short delay for smooth transition
+                    setTimeout(() => {
+                        if (filteredItems.length === 0) {
+                            container.innerHTML = `
+                                <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                                    <i class="fas fa-utensils" style="font-size: 3rem; color: var(--gray); margin-bottom: 20px;"></i>
+                                    <h3>No items found</h3>
+                                    <p>Try adjusting your filters or search term</p>
+                                </div>
+                            `;
+                            return;
+                        }
+                        
+                        container.innerHTML = filteredItems.map(item => {
+                            // Calculate available stock considering cart items
+                            const cartItem = state.cart.find(ci => ci.id === item.id);
+                            const quantityInCart = cartItem ? cartItem.quantity : 0;
+                            const availableStock = item.stock - quantityInCart;
+                            
+                            return `
+                            <div class="menu-item ${item.category}" data-id="${item.id}">
+                                <div class="menu-img-container">
+                                    <img src="${item.image}" alt="${item.name}" class="menu-img" loading="lazy">
+                                    ${item.popular ? '<span class="menu-badge">Popular</span>' : ''}
+                                </div>
+                                <div class="menu-content">
+                                    <h3>${item.name}</h3>
+                                    <p class="menu-description">${item.description}</p>
+                                    <div class="menu-footer">
+                                        <div class="price">$${item.price.toFixed(2)}</div>
+                                        <button class="add-to-cart" data-id="${item.id}" ${availableStock <= 0 ? 'disabled style="opacity: 0.5; cursor: not-allowed;"' : ''}>
+                                            <i class="fas fa-cart-plus"></i> ${availableStock <= 0 ? 'Out of Stock' : 'Add'}
+                                        </button>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.9rem;">
+                                        <span>⭐ ${item.rating}</span>
+                                        <span style="color: ${availableStock <= 3 ? 'var(--danger)' : 'inherit'}">
+                                            Stock: ${availableStock} ${quantityInCart > 0 ? `(${quantityInCart} in cart)` : ''}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        `}).join('');
+                        
+                        // Re-attach event listeners
+                        attachMenuEventListeners();
+                    }, 300);
+                }
+                
+                // ============================================
+                // CART MANAGEMENT
+                // ============================================
+                
+                function addToCart(itemId) {
+                    const menuItem = state.menuItems.find(item => item.id === itemId);
+                    if (!menuItem) return;
+                    
+                    if (menuItem.stock <= 0) {
+                        showNotification('This item is out of stock!', 'error');
+                        return;
+                    }
+                    
+                    const existingItem = state.cart.find(item => item.id === itemId);
+                    
+                    if (existingItem) {
+                        if (existingItem.quantity >= menuItem.stock) {
+                            showNotification('Cannot add more than available stock!', 'warning');
+                            return;
+                        }
+                        existingItem.quantity += 1;
+                    } else {
+                        state.cart.push({
+                            id: itemId,
+                            quantity: 1
+                        });
+                    }
+                    
+                    // Update menu item stock in state
+                    const menuItemIndex = state.menuItems.findIndex(item => item.id === itemId);
+                    if (menuItemIndex !== -1) {
+                        state.menuItems[menuItemIndex].stock -= 1;
+                    }
+                    
+                    updateCartCount();
+                    saveStateToStorage();
+                    showNotification(`Added ${menuItem.name} to cart!`, 'success');
+                    
+                    // Update UI
+                    renderMenuItems();
+                    renderOrderContent();
+                }
+                
+                function removeFromCart(itemId) {
+                    const cartItem = state.cart.find(item => item.id === itemId);
+                    if (!cartItem) return;
+                    
+                    // Return stock to menu item
+                    const menuItemIndex = state.menuItems.findIndex(item => item.id === itemId);
+                    if (menuItemIndex !== -1) {
+                        state.menuItems[menuItemIndex].stock += cartItem.quantity;
+                    }
+                    
+                    // Remove from cart
+                    state.cart = state.cart.filter(item => item.id !== itemId);
+                    
+                    updateCartCount();
+                    saveStateToStorage();
+                    renderMenuItems();
+                    renderOrderContent();
+                    showNotification('Item removed from cart', 'info');
+                }
+                
+                function updateCartCount() {
+                    const countElement = document.getElementById('cartCount');
+                    if (countElement) {
+                        const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+                        countElement.textContent = totalItems;
+                    }
+                }
+                
+                function renderOrderContent() {
+                    const container = document.getElementById('checkoutContent');
+                    if (!container) return;
+                    
+                    if (state.cart.length === 0) {
+                        container.innerHTML = `
+                            <div class="order-summary">
+                                <h3>Your Cart is Empty</h3>
+                                <p>Add some delicious Japanese food to your cart!</p>
+                                <button class="btn mt-2" onclick="WakaiApp.navigateTo('menu')">
+                                    <i class="fas fa-utensils"></i> Browse Menu
+                                </button>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    let total = 0;
+                    const itemsHtml = state.cart.map(item => {
+                        const menuItem = state.menuItems.find(m => m.id === item.id);
+                        if (!menuItem) return '';
+                        
+                        const itemTotal = menuItem.price * item.quantity;
+                        total += itemTotal;
+                        
+                        return `
+                            <div class="summary-item">
+                                <div>
+                                    <strong>${menuItem.name}</strong>
+                                    <div style="font-size: 0.9rem; color: var(--gray);">
+                                        $${menuItem.price.toFixed(2)} × ${item.quantity}
+                                        <div>Remaining stock: ${menuItem.stock}</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <strong>$${itemTotal.toFixed(2)}</strong>
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; margin-left: 10px;" 
+                                            onclick="WakaiApp.removeFromCart(${item.id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                    
+                    container.innerHTML = `
+                        <div class="order-summary">
+                            <h3>Your Order (${state.cart.reduce((sum, item) => sum + item.quantity, 0)} items)</h3>
+                            ${itemsHtml}
+                            <div class="summary-item" style="border-bottom: none;">
+                                <strong>Total</strong>
+                                <strong class="summary-total">$${total.toFixed(2)}</strong>
+                            </div>
+                            <button class="btn mt-3" onclick="WakaiApp.proceedToCheckout()" style="width: 100%;">
+                                Proceed to Checkout <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+                
+                function proceedToCheckout() {
+                    if (!state.currentUser) {
+                        showNotification('Please login to proceed with checkout', 'warning');
+                        showLoginModal();
+                        return;
+                    }
+                    
+                    if (state.cart.length === 0) {
+                        showNotification('Your cart is empty', 'warning');
+                        return;
+                    }
+                    
+                    // Simple checkout process
+                    const orderId = 'ORD' + Date.now();
+                    const orderTotal = state.cart.reduce((total, cartItem) => {
+                        const menuItem = state.menuItems.find(m => m.id === cartItem.id);
+                        return total + (menuItem ? menuItem.price * cartItem.quantity : 0);
+                    }, 0);
+                    
+                    // Show confirmation with order details
+                    const container = document.getElementById('checkoutContent');
+                    container.innerHTML = `
+                        <div class="order-summary text-center">
+                            <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--success); margin-bottom: 20px;"></i>
+                            <h3>Order Confirmed!</h3>
+                            <p>Thank you for your order, ${state.currentUser.name}!</p>
+                            <div style="background: var(--light-gray); padding: 20px; border-radius: var(--radius); margin: 20px 0;">
+                                <div>Order ID: <strong>${orderId}</strong></div>
+                                <div>Total: <strong>$${orderTotal.toFixed(2)}</strong></div>
+                                <div>Items: <strong>${state.cart.reduce((sum, item) => sum + item.quantity, 0)}</strong></div>
+                                <div>Status: <strong>Pending</strong></div>
+                                <div>Estimated Delivery: <strong>30-45 minutes</strong></div>
+                            </div>
+                            
+                            <div style="text-align: left; margin: 20px 0; padding: 15px; background: var(--light-gray); border-radius: var(--radius);">
+                                <h4>Order Details:</h4>
+                                ${state.cart.map(item => {
+                                    const menuItem = state.menuItems.find(m => m.id === item.id);
+                                    return `<div>${menuItem.name} × ${item.quantity} - $${(menuItem.price * item.quantity).toFixed(2)}</div>`;
+                                }).join('')}
+                            </div>
+                            
+                            <button class="btn" onclick="WakaiApp.completeCheckout()" style="margin-right: 10px;">
+                                <i class="fas fa-check"></i> Complete Order
+                            </button>
+                            <button class="btn btn-secondary" onclick="WakaiApp.renderOrderContent()">
+                                <i class="fas fa-edit"></i> Edit Order
+                            </button>
+                        </div>
+                    `;
+                    
+                    showNotification('Ready to complete your order!', 'success');
+                }
+                
+                function completeCheckout() {
+                    // Clear cart after order completion
+                    state.cart = [];
+                    updateCartCount();
+                    
+                    // Save to storage
+                    saveStateToStorage();
+                    
+                    // Show final confirmation
+                    const container = document.getElementById('checkoutContent');
+                    container.innerHTML = `
+                        <div class="order-summary text-center">
+                            <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--success); margin-bottom: 20px;"></i>
+                            <h3>Order Completed!</h3>
+                            <p>Your order has been placed successfully.</p>
+                            <p>You will receive a confirmation email shortly.</p>
+                            <div style="background: var(--light-gray); padding: 20px; border-radius: var(--radius); margin: 20px 0;">
+                                <div><strong>Thank you for choosing Wakai Japanese Food!</strong></div>
+                                <div style="margin-top: 10px; font-size: 0.9rem;">
+                                    Your food is being prepared with care.
+                                </div>
+                            </div>
+                            <button class="btn" onclick="WakaiApp.navigateTo('menu')">
+                                <i class="fas fa-utensils"></i> Continue Shopping
+                            </button>
+                        </div>
+                    `;
+                    
+                    // Update menu items display
+                    renderMenuItems();
+                    
+                    showNotification('Order completed successfully!', 'success');
+                }
+                
+                // ============================================
+                // ORDER TABS MANAGEMENT
+                // ============================================
+                
+                function setupOrderTabs() {
+                    const viewOrderTab = document.getElementById('viewOrderTab');
+                    const checkoutTab = document.getElementById('checkoutTab');
+                    
+                    if (viewOrderTab) {
+                        viewOrderTab.addEventListener('click', function() {
+                            document.querySelectorAll('.order-tab-btn').forEach(btn => btn.classList.remove('active'));
+                            this.classList.add('active');
+                            renderOrderContent();
+                        });
+                    }
+                    
+                    if (checkoutTab) {
+                        checkoutTab.addEventListener('click', function() {
+                            document.querySelectorAll('.order-tab-btn').forEach(btn => btn.classList.remove('active'));
+                            this.classList.add('active');
+                            proceedToCheckout();
+                        });
+                    }
+                }
+                
+                // ============================================
+                // CHAT/COMMENTS SYSTEM
+                // ============================================
+                
+                function addComment(text, rating) {
+                    if (!text.trim()) {
+                        showNotification('Please enter a comment', 'warning');
+                        return;
+                    }
+                    
+                    const comment = {
+                        id: Date.now(),
+                        user: state.currentUser?.name || 'Guest',
+                        text: text,
+                        rating: rating || 0,
+                        timestamp: new Date().toISOString()
+                    };
+                    
+                    state.comments.push(comment);
+                    saveStateToStorage();
+                    renderChatMessages();
+                    
+                    document.getElementById('chatInput').value = '';
+                    document.getElementById('chatRating').value = '0';
+                    document.querySelectorAll('.star').forEach(star => {
+                        star.classList.remove('fas');
+                        star.classList.add('far');
+                    });
+                    
+                    showNotification('Comment posted successfully!', 'success');
+                }
+                
+                function renderChatMessages() {
+                    const container = document.getElementById('chatMessages');
+                    if (!container) return;
+                    
+                    if (state.comments.length === 0) {
+                        container.innerHTML = `
+                            <div class="chat-message system">
+                                <div class="message-header">
+                                    <span>System</span>
+                                    <span>Just now</span>
+                                </div>
+                                <div>Be the first to share your thoughts!</div>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    container.innerHTML = state.comments.slice(-10).map(comment => `
+                        <div class="chat-message ${comment.user === 'system' ? 'system' : 'user'}">
+                            <div class="message-header">
+                                <span>${comment.user}</span>
+                                <span>${new Date(comment.timestamp).toLocaleDateString()}</span>
+                            </div>
+                            ${comment.rating ? `<div>Rating: ${'★'.repeat(comment.rating)}${'☆'.repeat(5-comment.rating)}</div>` : ''}
+                            <div>${comment.text}</div>
+                        </div>
+                    `).join('');
+                    
+                    container.scrollTop = container.scrollHeight;
+                }
+                
+                // ============================================
+                // EVENT LISTENERS SETUP
+                // ============================================
+                
+                function setupEventListeners() {
+                    // Close login modal button
+                    const closeLoginBtn = document.getElementById('closeLoginBtn');
+                    if (closeLoginBtn) {
+                        closeLoginBtn.addEventListener('click', hideLoginModal);
+                    }
+                    
+                    // Close modal when clicking outside
+                    const loginModal = document.getElementById('loginModal');
+                    if (loginModal) {
+                        loginModal.addEventListener('click', function(e) {
+                            if (e.target === this) {
+                                hideLoginModal();
+                            }
+                        });
+                    }
+                    
+                    // Login/Register form switching
+                    const loginTab = document.getElementById('loginTab');
+                    const registerTab = document.getElementById('registerTab');
+                    const loginForm = document.getElementById('loginForm');
+                    const registerForm = document.getElementById('registerForm');
+                    
+                    if (loginTab && registerTab) {
+                        loginTab.addEventListener('click', function() {
+                            loginTab.classList.add('active');
+                            registerTab.classList.remove('active');
+                            loginForm.style.display = 'block';
+                            registerForm.style.display = 'none';
+                        });
+                        
+                        registerTab.addEventListener('click', function() {
+                            registerTab.classList.add('active');
+                            loginTab.classList.remove('active');
+                            registerForm.style.display = 'block';
+                            loginForm.style.display = 'none';
+                        });
+                    }
+                    
+                    // Show password toggle
+                    const showPassword = document.getElementById('showPassword');
+                    if (showPassword) {
+                        showPassword.addEventListener('change', function() {
+                            const passwordField = document.getElementById('password');
+                            if (passwordField) {
+                                passwordField.type = this.checked ? 'text' : 'password';
+                            }
+                        });
+                    }
+                    
+                    // Login form submission
+                    if (loginForm) {
+                        loginForm.addEventListener('submit', function(e) {
+                            e.preventDefault();
+                            const username = document.getElementById('username').value;
+                            const password = document.getElementById('password').value;
+                            const rememberMe = document.getElementById('rememberMe').checked;
+                            
+                            // Save remember me preference
+                            localStorage.setItem('rememberMe', rememberMe);
+                            
+                            login(username, password);
+                        });
+                    }
+                    
+                    // Register form submission
+                    if (registerForm) {
+                        registerForm.addEventListener('submit', function(e) {
+                            e.preventDefault();
+                            const userData = {
+                                name: document.getElementById('regName').value,
+                                email: document.getElementById('regEmail').value,
+                                username: document.getElementById('regUsername').value,
+                                password: document.getElementById('regPassword').value,
+                                confirmPassword: document.getElementById('regConfirmPassword').value
+                            };
+                            register(userData);
+                        });
+                    }
+                    
+                    // Forgot password
+                    const forgotPassword = document.getElementById('forgotPassword');
+                    if (forgotPassword) {
+                        forgotPassword.addEventListener('click', function(e) {
+                            e.preventDefault();
+                            showNotification('Password reset feature coming soon!', 'info');
+                        });
+                    }
+                    
+                    // Close welcome message
+                    const closeWelcomeBtn = document.getElementById('closeWelcomeBtn');
+                    if (closeWelcomeBtn) {
+                        closeWelcomeBtn.addEventListener('click', hideWelcomeMessage);
+                    }
+                    
+                    // User dropdown items
+                    document.getElementById('logoutBtn')?.addEventListener('click', logout);
+                    document.getElementById('viewProfileBtn')?.addEventListener('click', function() {
+                        showNotification('Profile page coming soon!', 'info');
+                        toggleUserDropdown();
+                    });
+                    
+                    // Close dropdown when clicking outside
+                    document.addEventListener('click', function(event) {
+                        const dropdown = document.getElementById('userDropdown');
+                        const userInfoHeader = document.getElementById('userInfoHeader');
+                        
+                        if (dropdown && userInfoHeader) {
+                            if (!dropdown.contains(event.target) && !userInfoHeader.contains(event.target)) {
+                                dropdown.classList.remove('show');
+                            }
+                        }
+                    });
+                    
+                    // Mobile menu toggle
+                    document.getElementById('mobileMenuBtn')?.addEventListener('click', function() {
+                        const nav = document.getElementById('mainNav');
+                        if (nav) {
+                            nav.classList.toggle('active');
+                        }
+                    });
+                    
+                    // Theme toggle
+                    document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+                    
+                    // Cart icon
+                    document.getElementById('cartIcon')?.addEventListener('click', function() {
+                        navigateTo('order');
+                        renderOrderContent();
+                    });
+                    
+                    // Chat send button
+                    document.getElementById('sendChatBtn')?.addEventListener('click', function() {
+                        const text = document.getElementById('chatInput').value;
+                        const rating = parseInt(document.getElementById('chatRating').value) || 0;
+                        addComment(text, rating);
+                    });
+                    
+                    // Rating stars
+                    document.querySelectorAll('.star').forEach(star => {
+                        star.addEventListener('click', function() {
+                            const rating = parseInt(this.dataset.rating);
+                            document.getElementById('chatRating').value = rating;
+                            
+                            document.querySelectorAll('.star').forEach((s, index) => {
+                                if (index < rating) {
+                                    s.classList.remove('far');
+                                    s.classList.add('fas');
+                                } else {
+                                    s.classList.remove('fas');
+                                    s.classList.add('far');
+                                }
+                            });
+                        });
+                    });
+                    
+                    // Category filters
+                    document.querySelectorAll('.category-btn').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                            this.classList.add('active');
+                            const category = this.dataset.category;
+                            renderMenuItems(category);
+                        });
+                    });
+                    
+                    // Search and filter
+                    const searchInput = document.getElementById('searchMenu');
+                    const priceRange = document.getElementById('priceRange');
+                    const priceValue = document.getElementById('priceValue');
+                    const sortSelect = document.getElementById('sortMenu');
+                    
+                    if (searchInput) {
+                        searchInput.addEventListener('input', () => renderMenuItems());
+                    }
+                    
+                    if (priceRange && priceValue) {
+                        priceRange.addEventListener('input', function() {
+                            priceValue.textContent = `$${this.value}+`;
+                            renderMenuItems();
+                        });
+                    }
+                    
+                    if (sortSelect) {
+                        sortSelect.addEventListener('change', () => renderMenuItems());
+                    }
+                    
+                    // Social share buttons
+                    document.querySelectorAll('.share-btn').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            const platform = this.classList[1];
+                            showNotification(`Shared on ${platform}!`, 'info');
+                        });
+                    });
+                    
+                    // Setup order tabs
+                    setupOrderTabs();
+                }
+                
+                function attachMenuEventListeners() {
+                    // Add to cart buttons
+                    document.querySelectorAll('.add-to-cart').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            const itemId = parseInt(this.dataset.id);
+                            addToCart(itemId);
+                        });
+                    });
+                }
+                
+                // ============================================
+                // THEME & ACCESSIBILITY
+                // ============================================
+                
+                function toggleTheme() {
+                    state.darkMode = !state.darkMode;
+                    document.body.classList.toggle('dark-mode', state.darkMode);
+                    localStorage.setItem('darkMode', state.darkMode);
+                    
+                    const icon = document.querySelector('#themeToggle i');
+                    if (icon) {
+                        icon.classList.toggle('fa-moon', !state.darkMode);
+                        icon.classList.toggle('fa-sun', state.darkMode);
+                    }
+                }
+                
+                function setupAccessibility() {
+                    if (state.darkMode) {
+                        document.body.classList.add('dark-mode');
+                        const icon = document.querySelector('#themeToggle i');
+                        if (icon) {
+                            icon.classList.remove('fa-moon');
+                            icon.classList.add('fa-sun');
+                        }
+                    }
+                }
+                
+                function showNotification(message, type = 'info') {
+                    const container = document.getElementById('notificationContainer');
+                    if (!container) return;
+                    
+                    const notification = document.createElement('div');
+                    notification.className = `notification ${type}`;
+                    notification.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-${type === 'success' ? 'check-circle' : 
+                                             type === 'error' ? 'exclamation-circle' : 
+                                             type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                            <div>${message}</div>
+                        </div>
+                    `;
+                    
+                    container.appendChild(notification);
+                    
+                    setTimeout(() => notification.classList.add('show'), 10);
+                    
+                    setTimeout(() => {
+                        notification.classList.remove('show');
+                        setTimeout(() => {
+                            if (notification.parentNode) {
+                                notification.parentNode.removeChild(notification);
+                            }
+                        }, 300);
+                    }, 5000);
+                }
+                
+                function navigateTo(page) {
+                    state.currentPage = page;
+                    const section = document.getElementById(page);
+                    if (section) {
+                        section.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    
+                    // Load appropriate content
+                    if (page === 'order') {
+                        renderOrderContent();
+                    } else if (page === 'menu') {
+                        renderMenuItems();
+                    }
+                }
+                
+                function initializeNotifications() {
+                    // Already initialized in HTML
+                }
+                
+                // ============================================
+                // PUBLIC API
+                // ============================================
+                
+                return {
+                    init,
+                    login,
+                    logout,
+                    register,
+                    navigateTo,
+                    addToCart,
+                    removeFromCart,
+                    proceedToCheckout,
+                    completeCheckout,
+                    renderMenuItems,
+                    renderOrderContent,
+                    renderChatMessages,
+                    showNotification
+                };
+            })();
+            
+            // Initialize the application when DOM is loaded
+            document.addEventListener('DOMContentLoaded', function() {
+                WakaiApp.init();
+                
+                // Initial render of chat messages
+                WakaiApp.renderChatMessages();
+            });
+            
+            // Make WakaiApp available globally
+            window.WakaiApp = WakaiApp;
+        </script>
+</body>
+</html>
